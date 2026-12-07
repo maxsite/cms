@@ -67,7 +67,7 @@ class lastRSS {
 			$timedif = @(time() - filemtime($cache_file));
 			if ($timedif < $this->cache_time) {
 				// cached file is fresh enough, return cached array
-				$result = unserialize(join('', file($cache_file)));
+				$result = unserialize(join('', file($cache_file)), ['allowed_classes' => false]);
 				// set 'cached' to 1 only if cached file is correct
 				if ($result) $result['cached'] = 1;
 			} else {

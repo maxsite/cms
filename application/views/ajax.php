@@ -21,6 +21,11 @@ if (isset($MSO->data['uri_segment'][2])) {
 		// подключаются только файлы вида имя-ajax.php 
 		if (strpos($fn, '-ajax.php') !== false) // есть вхождение
 		{
+            if (strpos($fn, '..') !== false || strpos($fn, "\0") !== false) {
+                @header('HTTP/1.0 404 Not Found');
+				die(); // путь с точками — взлом
+            }
+            
 			$fn1 = preg_replace('!(.*)/(.*)-ajax.php(.*)!', "$1", $fn); // путь
 			$fn2 = preg_replace('!(.*)/(.*)-ajax.php(.*)!', "$2", $fn); // имя
 			$fn3 = preg_replace('!(.*)/(.*)-ajax.php(.*)!', "$3", $fn); // концовка
